@@ -4,7 +4,7 @@ Plataforma social de películas (estilo Letterboxd) con frontend en Alpine.js y 
 
 - **URL pública (IP elástica AWS EC2):** http://184.193.217.254
 - **Verificación de la API:** http://184.193.217.254/api/salud
-- **Video de presentación:** *(pendiente: pegar link antes del cierre)*
+- **Link Video:** 
 
 ---
 
@@ -58,7 +58,7 @@ Para probar el login en `POST /api/auth/login` o desde `/login.html`:
 
 ## 3. Variables de entorno
 
-Las credenciales viven fuera del código en `backend/.env` (ignorado en `.gitignore`). La plantilla sin secretos está en `backend/.env.example`:
+Las credenciales viven fuera del código en `backend/.env` (ignorado en `.gitignore`). La plantilla sin secretos está versionada en `backend/.env.example`:
 
 | Variable | Obligatoria | Descripción | Ejemplo |
 |---|---|---|---|
@@ -91,6 +91,7 @@ sudo git pull origin main
 cd /var/www/ProyectoWeb/backend
 npm ci --omit=dev
 sudo systemctl restart proyectoweb
+sudo systemctl status proyectoweb --no-pager
 sudo systemctl reload nginx
 ```
 
@@ -98,7 +99,7 @@ sudo systemctl reload nginx
 
 ## 5. Catálogo de endpoints
 
-Todas las respuestas usan `Content-Type: application/json`. Los errores siguen siempre la forma `{ "error": "mensaje" }`.
+Todas las respuestas usan `Content-Type: application/json`. Todos los errores (400, 401, 403, 404, 409, 500) siguen la forma `{ "error": "mensaje" }`.
 Todas las rutas de datos exigen el encabezado `Authorization: Bearer <token>` (sin token, token inválido o vencido → `401`).
 
 ### Salud y Autenticación (públicas)
@@ -142,13 +143,14 @@ Todas las rutas de datos exigen el encabezado `Authorization: Bearer <token>` (s
 | `PATCH` | `/api/listas/:id` | Sí (dueño) | `{ nombre?, descripcion?, peliculaIds? }` | `200` `{ id, ... }` | `400`, `401`, `403`, `404`, `409` |
 | `DELETE` | `/api/listas/:id` | Sí (dueño) | — | `204` sin cuerpo | `400`, `401`, `403`, `404` |
 
-### Calificaciones
+### Calificaciones (CRUD completo)
 
 | Método | URL | Auth | Cuerpo | Éxito | Errores |
 |---|---|---|---|---|---|
 | `GET` | `/api/calificaciones` | Sí | — | `200` `[calificacion, ...]` | `401` |
 | `GET` | `/api/calificaciones/:id` | Sí | — | `200` `{ id, peliculaId, usuarioId, puntaje }` | `400`, `401`, `404` |
 | `POST` | `/api/calificaciones` | Sí | `{ peliculaId, puntaje }` (entero 1–5) | `201` + `Location` `{ id, ... }` | `400`, `401`, `409` ya calificada |
+| `PUT` | `/api/calificaciones/:id` | Sí (dueño) | `{ peliculaId, puntaje }` | `200` `{ id, ... }` | `400`, `401`, `403`, `404` |
 | `PATCH` | `/api/calificaciones/:id` | Sí (dueño) | `{ puntaje }` | `200` `{ id, ... }` | `400`, `401`, `403`, `404` |
 | `DELETE` | `/api/calificaciones/:id` | Sí (dueño) | — | `204` sin cuerpo | `400`, `401`, `403`, `404` |
 
