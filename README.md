@@ -4,7 +4,7 @@ Plataforma social de películas (estilo Letterboxd) con frontend en Alpine.js y 
 
 - **URL pública (IP elástica AWS EC2):** http://184.193.217.254
 - **Verificación de la API:** http://184.193.217.254/api/salud
-- **Link Video:** 
+- **Link Video:** https://drive.google.com/drive/folders/1OkS4NkVyVRFsVRt03h_A7tEcOKUTEkvs?usp=sharing
 
 ---
 
